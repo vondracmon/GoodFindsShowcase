@@ -58,7 +58,8 @@ a {
 .topline {
   display: flex;
   justify-content: space-between;
-  padding: 0.65rem max(var(--page-gutter), calc((100vw - var(--page-width)) / 2));
+  padding: 0.65rem
+    max(var(--page-gutter), calc((100vw - var(--page-width)) / 2));
   background: linear-gradient(100deg, #247ba0, #16836e);
   color: #f7fffd;
   font-size: 0.66rem;
@@ -116,7 +117,10 @@ a {
   border: 1px solid var(--blue);
   border-radius: 999px;
   color: #1c6685;
-  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .nav-cta:hover {
@@ -157,7 +161,12 @@ a {
   width: 52vw;
   height: 90%;
   border-radius: 48% 0 0 48%;
-  background: radial-gradient(ellipse at 70% 40%, rgba(186, 222, 216, 0.48), rgba(230, 243, 241, 0.08) 68%, transparent 72%);
+  background: radial-gradient(
+    ellipse at 70% 40%,
+    rgba(186, 222, 216, 0.48),
+    rgba(230, 243, 241, 0.08) 68%,
+    transparent 72%
+  );
   content: "";
   pointer-events: none;
 }
@@ -229,7 +238,10 @@ h2 em {
   font-size: 0.76rem;
   font-weight: 600;
   border-radius: 999px;
-  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .button:hover {
@@ -278,12 +290,16 @@ h2 em {
   width: 100%;
   height: clamp(410px, 42vw, 520px);
   background-color: #dce9e7;
-  background-image: linear-gradient(180deg, rgba(28, 35, 29, 0.02), rgba(28, 35, 29, 0.16)), url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1100&q=85");
+  background-image:
+    linear-gradient(180deg, rgba(28, 35, 29, 0.02), rgba(28, 35, 29, 0.16)),
+    url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1100&q=85");
   background-position: center;
   background-size: cover;
   border: 8px solid rgba(255, 255, 255, 0.88);
   border-radius: 22px;
-  box-shadow: 0 24px 60px rgba(39, 82, 91, 0.17), 18px 18px 0 rgba(195, 220, 216, 0.65);
+  box-shadow:
+    0 24px 60px rgba(39, 82, 91, 0.17),
+    18px 18px 0 rgba(195, 220, 216, 0.65);
 }
 
 .hero-sticker {
@@ -393,7 +409,10 @@ h2 em {
   border-radius: 18px;
   background: var(--surface);
   box-shadow: 0 5px 16px rgba(42, 75, 79, 0.045);
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
 }
 
 .product-card:hover {
@@ -485,7 +504,12 @@ h2 em {
   font-family: var(--sans);
   font-size: 0.65rem;
   font-weight: 600;
-  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 a.amazon-link:hover {
@@ -751,7 +775,9 @@ button:focus-visible {
     height: clamp(310px, 100vw, 470px);
     border-width: 6px;
     border-radius: 18px;
-    box-shadow: 0 18px 38px rgba(39, 82, 91, 0.16), 10px 10px 0 rgba(195, 220, 216, 0.65);
+    box-shadow:
+      0 18px 38px rgba(39, 82, 91, 0.16),
+      10px 10px 0 rgba(195, 220, 216, 0.65);
   }
 
   .hero-sticker {
