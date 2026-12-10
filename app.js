@@ -85,6 +85,25 @@ const products = [
   },
 ];
 
+const heroProductImage = document.querySelector(".hero-product-image");
+const heroSlideCount = document.querySelector("#hero-slide-count");
+const heroProductName = document.querySelector("#hero-product-name");
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+function showHeroProduct(index) {
+  const product = products[index];
+
+  heroProductImage.classList.remove("is-changing");
+  heroProductImage.src = product.image;
+  heroProductImage.alt = product.imageAlt;
+  heroSlideCount.textContent = `${String(index + 1).padStart(2, "0")} / ${String(products.length).padStart(2, "0")}`;
+  heroProductName.textContent = product.name;
+  void heroProductImage.offsetWidth;
+  heroProductImage.classList.add("is-changing");
+}
+
 const productGrid = document.querySelector("#product-grid");
 
 function createAmazonControl(url, productName) {
@@ -185,4 +204,13 @@ navLinks.addEventListener("click", (event) => {
 document.querySelector("#current-year").textContent = String(
   new Date().getFullYear(),
 );
+showHeroProduct(0);
 renderProducts();
+
+if (!prefersReducedMotion) {
+  let heroProductIndex = 0;
+  window.setInterval(() => {
+    heroProductIndex = (heroProductIndex + 1) % products.length;
+    showHeroProduct(heroProductIndex);
+  }, 5000);
+}

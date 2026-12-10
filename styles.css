@@ -287,14 +287,11 @@ h2 em {
 }
 
 .hero-image {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: clamp(410px, 42vw, 520px);
   background-color: #dce9e7;
-  background-image:
-    linear-gradient(180deg, rgba(28, 35, 29, 0.02), rgba(28, 35, 29, 0.16)),
-    url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1100&q=85");
-  background-position: center;
-  background-size: cover;
   border: 8px solid rgba(255, 255, 255, 0.88);
   border-radius: 22px;
   box-shadow:
@@ -302,13 +299,46 @@ h2 em {
     18px 18px 0 rgba(195, 220, 216, 0.65);
 }
 
+.hero-image::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(28, 35, 29, 0.02), rgba(28, 35, 29, 0.16));
+  content: "";
+  pointer-events: none;
+}
+
+.hero-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-product-image.is-changing {
+  animation: hero-image-arrive 650ms ease-out both;
+}
+
+@keyframes hero-image-arrive {
+  from {
+    opacity: 0.55;
+    transform: scale(1.015);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .hero-sticker {
   position: absolute;
-  top: 2.1rem;
+  top: 4rem;
   left: -2.35rem;
   display: flex;
-  width: 120px;
-  height: 120px;
+  width: 144px;
+  height: 144px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -781,10 +811,10 @@ button:focus-visible {
   }
 
   .hero-sticker {
-    top: 1.5rem;
+    top: 3rem;
     left: -0.9rem;
-    width: 100px;
-    height: 100px;
+    width: 116px;
+    height: 116px;
   }
 
   .hero-sticker strong {
