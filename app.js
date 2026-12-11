@@ -86,22 +86,41 @@ const products = [
 ];
 
 const heroProductImage = document.querySelector(".hero-product-image");
+const heroProductLink = document.querySelector(".hero-product-link");
 const heroSlideCount = document.querySelector("#hero-slide-count");
 const heroProductName = document.querySelector("#hero-product-name");
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)",
-).matches;
+let heroProductIndex = 0;
+let heroAdvanceTimeout;
 
 function showHeroProduct(index) {
   const product = products[index];
 
   heroProductImage.classList.remove("is-changing");
+  heroProductLink.href = product.amazonUrl;
+  heroProductLink.setAttribute(
+    "aria-label",
+    `View ${product.name} on Amazon (opens in a new tab)`,
+  );
   heroProductImage.src = product.image;
   heroProductImage.alt = product.imageAlt;
   heroSlideCount.textContent = `${String(index + 1).padStart(2, "0")} / ${String(products.length).padStart(2, "0")}`;
   heroProductName.textContent = product.name;
   void heroProductImage.offsetWidth;
   heroProductImage.classList.add("is-changing");
+}
+
+function changeHeroProduct(direction) {
+  heroProductIndex =
+    (heroProductIndex + direction + products.length) % products.length;
+  showHeroProduct(heroProductIndex);
+}
+
+function scheduleHeroAdvance() {
+  window.clearTimeout(heroAdvanceTimeout);
+  heroAdvanceTimeout = window.setTimeout(() => {
+    changeHeroProduct(1);
+    scheduleHeroAdvance();
+  }, 3500);
 }
 
 const productGrid = document.querySelector("#product-grid");
@@ -207,10 +226,16 @@ document.querySelector("#current-year").textContent = String(
 showHeroProduct(0);
 renderProducts();
 
-if (!prefersReducedMotion) {
-  let heroProductIndex = 0;
-  window.setInterval(() => {
-    heroProductIndex = (heroProductIndex + 1) % products.length;
-    showHeroProduct(heroProductIndex);
-  }, 5000);
-}
+document
+  .querySelector(".hero-carousel-previous")
+  .addEventListener("click", () => {
+    changeHeroProduct(-1);
+    scheduleHeroAdvance();
+  });
+document
+  .querySelector(".hero-carousel-next")
+  .addEventListener("click", () => {
+    changeHeroProduct(1);
+    scheduleHeroAdvance();
+  });
+scheduleHeroAdvance();
