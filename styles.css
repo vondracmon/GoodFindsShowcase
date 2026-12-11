@@ -509,6 +509,16 @@ h2 em {
   background: #eaf3f1;
 }
 
+.product-image-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.product-image-link:focus-visible {
+  outline-offset: -5px;
+}
+
 .product-image {
   display: block;
   width: 100%;

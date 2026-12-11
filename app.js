@@ -126,7 +126,7 @@ function scheduleHeroAdvance() {
 const productGrid = document.querySelector("#product-grid");
 
 function createAmazonControl(url, productName) {
-  const label = "View on Amazon";
+  const label = "Buy Now!";
 
   if (!url) {
     const placeholder = document.createElement("button");
@@ -170,12 +170,24 @@ function renderProducts() {
     image.alt = product.imageAlt;
     image.loading = "lazy";
 
+    const imageLink = document.createElement("a");
+    imageLink.className = "product-image-link";
+    imageLink.href = product.amazonUrl;
+    imageLink.target = "_blank";
+    imageLink.rel = "noopener noreferrer";
+    imageLink.setAttribute(
+      "aria-label",
+      `View ${product.name} on Amazon (opens in a new tab)`,
+    );
+    imageLink.append(image);
+
     const number = document.createElement("span");
     number.className = "product-number";
     number.setAttribute("aria-hidden", "true");
     number.textContent = String(index + 1).padStart(2, "0");
 
-    imageWrap.append(image, number);
+    imageLink.append(number);
+    imageWrap.append(imageLink);
 
     const info = document.createElement("div");
     info.className = "product-info";
